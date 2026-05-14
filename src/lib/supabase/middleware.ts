@@ -1,5 +1,7 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+
+type CookieToSet = { name: string; value: string; options: CookieOptions };
 
 /**
  * Refresca la sesión de Supabase y devuelve una NextResponse que mantiene
@@ -18,7 +20,7 @@ export async function updateSession(request: NextRequest) {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookies) {
+      setAll(cookies: CookieToSet[]) {
         cookies.forEach(({ name, value, options }) => {
           request.cookies.set(name, value);
           response.cookies.set({ name, value, ...options });
